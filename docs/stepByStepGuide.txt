@@ -1,0 +1,164 @@
+Step 1 — Install Python 
+Install Homebrew (if you don’t have it):
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+Install Python:
+brew install python@3.11
+Verify:
+python3 --version
+pip3 --version
+✅ Expected output:
+Python 3.11.x
+pip 23+ or 24+
+Step 2 — Install VS Code
+Download and install Visual Studio Code.
+Then install these extensions (important):
+Python (by Microsoft)
+Pylance
+Jupyter
+GitLens (optional but helpful)
+Step 3 — Install Git
+Mac:
+brew install git
+git --version
+
+Step 4 — Configure Git (one-time setup)
+Replace with your info:
+git config --global user.name "Your Name"
+git config --global user.email "youremail@gmail.com"
+Verify:
+git config --list
+
+
+
+Step 5 — Create GitHub account (if needed)
+If you already have GitHub, log in.
+Step 6 — Create SSH key (recommended)
+Mac / Linux:
+ssh-keygen -t ed25519 -C "youremail@gmail.com"
+Press Enter for default file path.
+Start SSH agent:
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+Copy key:
+pbcopy < ~/.ssh/id_ed25519.pub
+Now paste into GitHub:
+GitHub → Settings → SSH and GPG keys → New SSH key
+Test:
+ssh -T git@github.com
+✅ Expected output:
+Hi username! You've successfully authenticated...
+Step 7 — Create your working folder
+Pick a folder for your AI projects:
+mkdir -p ~/ai_projects
+cd ~/ai_projects
+Step 8 — Create your repo template folder
+mkdir ai-project-template
+cd ai-project-template
+Step 9 — Initialize Git
+git init
+Step 10 — Create virtual environment
+python3 -m venv .venv
+Activate it:
+Mac/Linux:
+source .venv/bin/activate
+Verify:
+which python
+python --version
+You should see .venv in the path.
+Step 11 — Install core packages
+Inside the venv:
+pip install --upgrade pip
+pip install python-dotenv requests ipykernel
+Save requirements:
+pip freeze > requirements.txt
+Step 12 — Create folder structure
+Run:
+mkdir -p src tests data notebooks docs assets
+touch README.md .gitignore
+Step 13 — Add a proper .gitignore
+Open .gitignore and paste:
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Env variables
+.env
+Step 14 — Add a README template
+Paste into README.md:
+# AI Project Template
+
+## Overview
+This repository is a template for AI application development projects (LLM apps, RAG, agents).
+
+## Tech Stack
+- Python
+- Streamlit (optional)
+- OpenAI API / LLM APIs
+- RAG / Vector DB (optional)
+
+## Setup
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+Run
+python -m src.main
+Project Structure
+src/ core app code
+tests/ unit tests
+notebooks/ experiments
+docs/ PRD, architecture notes
+
+Step 15 — Create a starter `main.py`
+Create `src/main.py` with:
+
+```python
+def main():
+    print("AI Project Template is ready 🚀")
+
+if __name__ == "__main__":
+    main()
+Run:
+python -m src.main
+Expected:
+AI Project Template is ready 🚀
+Step 16 — First commit
+git add .
+git commit -m "Initial commit: AI project template"
+Step 17 — Push to GitHub
+Go to GitHub → New repository
+ Name: ai-project-template
+
+
+Then run:
+git branch -M main
+git remote add origin git@github.com:YOUR_USERNAME/ai-project-template.git
+git push -u origin main
+🎁 Bonus (Optional, but recommended)
+Add VS Code settings (auto formatting)
+Create:
+ .vscode/settings.json
+{
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.analysis.typeCheckingMode": "basic",
+  "editor.formatOnSave": true
+}
+
+Install formatter:
+pip install black
+pip freeze > requirements.txt
