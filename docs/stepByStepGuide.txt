@@ -138,17 +138,43 @@ python -m src.main
 Expected:
 AI Project Template is ready 🚀
 Step 16 — First commit
+Initialize Git + commit
+
+git init
 git add .
-git commit -m "Initial commit: AI project template"
+git status
+git commit -m “you Message”
 Step 17 — Push to GitHub
 Go to GitHub → New repository
  Name: ai-project-template
 
 
 Then run:
+git remote add origin git@github.com:YOUR_USERNAME/repo_name.git
 git branch -M main
-git remote add origin git@github.com:YOUR_USERNAME/ai-project-template.git
 git push -u origin main
+
+Or push using SSH Key
+
+Check current remote:
+git remote -v
+If it shows HTTPS like:
+ https://github.com/kuzhali-AI/<repo_name>.git
+Now switch to SSH:
+   git remote set-url origin git@github.com:kuzhali-AI/repo_name.git
+
+Verify:
+git remote -v
+
+You should see:
+origin  git@github.com:kuzhali-AI/ai-analytics-copilot.git (fetch)
+origin  git@github.com:kuzhali-AI/ai-analytics-copilot.git (push)
+
+
+Push again (now via SSH)
+git push -u origin main
+git push -u origin [folder Name]
+
 🎁 Bonus (Optional, but recommended)
 Add VS Code settings (auto formatting)
 Create:
